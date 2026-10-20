@@ -25,6 +25,10 @@ Why kb-builder works the way it does. Project-specific choices live in `/project
   merged by reciprocal rank fusion.
 - **The model is the judge.** It sees many candidate passages and says per passage whether it carries
   the answer. Only those reach the answer prompt. No passage: "not found".
+- **20 passages of about 1,200 characters** (`candidates` in `project.toml`, `PASSAGE_CHARS` in
+  `kb/materials.py`): enough to find an answer spread over several sources, small enough to judge. It is
+  also the main cost of a run: the judge prompt is mostly these passages, and judging took over two
+  thirds of the time in the first test (on CPU).
 - **Quotes are checked.** Every quote must literally appear in its source (✓/✗), re-checked on every run,
   so a changed or deleted source shows which answers may be out of date.
 - **A full run clears the reviews of what it regenerates;** the backup keeps the old ones.

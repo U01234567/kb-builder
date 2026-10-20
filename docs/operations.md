@@ -47,6 +47,17 @@ Models: `[model]` in `project/project.toml`; `generate` downloads a new model by
 Prompts: `project/prompts/judge.txt` and `answer.txt`. The Runs sheet records a fingerprint of the
 prompts and the model for every run, so answers can always be traced to how they were made.
 
+What a change costs in speed:
+
+- **Longer instructions in a prompt: hardly anything.** The instructions are a few percent of what the
+  model reads; the passages are the rest. Reading is fast on GPUs.
+- **More for the model to write: noticeable.** Writing costs far more per token than reading, so an
+  extra field, an explanation per passage or longer answers slow every question down.
+- **Fewer or shorter passages: the biggest gain** (`candidates`, `PASSAGE_CHARS`), at the risk of
+  missing part of an answer.
+- **Keep it all within `context`** (instructions, passages and answer). Ollama silently cuts off what
+  does not fit, which costs quality, not speed. With the defaults a run uses about a quarter of it.
+
 ## Updating
 
 Run the start script; it offers a newer version when there is one. A newer Ollama is a change of
