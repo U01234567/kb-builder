@@ -44,6 +44,12 @@ class Workbook(TestCase):
         with self.assertRaises(workbook.ChangedOnDisk):
             workbook.save(self.wb, self.proj.kb_path, self.stamp, self.proj)
 
+    def test_save_completes_a_topic_sheet_added_after_the_last_run(self):
+        self.wb.create_sheet("Water").append(["Question"])
+        self.wb["Water"].append(["How deep?"])
+        workbook.save(self.wb, self.proj.kb_path, self.stamp, self.proj)
+        self.assertEqual(set(self.proj.topic_columns().values()) - set(workbook.headers(self.wb["Water"])), set())
+
     def test_save_writes_the_fixed_sheets_in_order(self):
         workbook.save(self.wb, self.proj.kb_path, self.stamp, self.proj)
         reopened, _ = workbook.open_kb(self.proj.kb_path)

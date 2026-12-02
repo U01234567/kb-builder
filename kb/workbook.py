@@ -49,12 +49,15 @@ def open_kb(path: Path) -> tuple[Workbook, str]:
 
 
 def save(wb: Workbook, path: Path, expected: str, project) -> str:
-    """Update derived columns and layout, then write through a temporary file. Returns the new stamp.
+    """Complete the topic sheets, update derived columns and layout, then write through a temporary file.
 
-    Refuses (ChangedOnDisk) when the file on disk is no longer the one that was opened.
+    Returns the new stamp. Refuses (ChangedOnDisk) when the file on disk is no longer the one that
+    was opened. A topic sheet added since the last run gets its missing columns, empty, as a run would.
     """
     if stamp(path) != expected:
         raise ChangedOnDisk(f"{path.name} was changed by someone else since it was opened. Open it again.")
+    for sheet in topic_sheets(wb):
+        ensure_columns(wb[sheet], project.topic_columns().values())
     derive_sources(wb, project)
     derive_overview(wb, project)
     format_all(wb, project)

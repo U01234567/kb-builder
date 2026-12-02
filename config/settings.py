@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-KB_BUILDER_VERSION: str = "0.2.2"  # bump on every release; start.py compares it with GitHub
+KB_BUILDER_VERSION: str = "0.2.3"  # bump on every release; start.py compares it with GitHub
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_DIR = BASE_DIR / "project"
@@ -24,3 +24,11 @@ TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP
 DATABASES = {}
 USE_TZ = True
 TIME_ZONE = "Europe/Amsterdam"
+
+# With DEBUG off, Django prints only the request line of a server error (500). This prints its traceback too.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"django.request": {"handlers": ["console"], "level": "ERROR"}},
+}
